@@ -9,6 +9,18 @@ const COLORS: Record<string, string> = {
   Education: "#ae4e9d",
 };
 
+const MARQUEE_ITEMS = [
+  "Branding",
+  "Campaigns",
+  "Video Production",
+  "Logo Systems",
+  "Packaging",
+  "UI/UX Design",
+  "Social Media Growth",
+  "Publication",
+  "SEO & Web",
+];
+
 function pickInitialVideos(): HomeVideoItem[] {
   const list = [...HOME_VIDEOS];
   for (let i = list.length - 1; i > 0; i--) {
@@ -49,32 +61,24 @@ export default function HomeSections() {
   const [selectedVideos, setSelectedVideos] = useState<HomeVideoItem[] | null>(null);
   const [videosNearViewport, setVideosNearViewport] = useState(false);
 
-  // Pick randomized pair once on client mount (avoids double-fetching SSR videos then discarding them)
   useEffect(() => {
     setSelectedVideos(pickInitialVideos());
   }, []);
 
-  // Only start fetching video metadata after initial page load AND when Our Work enters viewport
   useEffect(() => {
     const grid = videoGridRef.current;
     if (!grid) return;
 
     let inView = false;
     let pageLoaded = document.readyState === "complete";
-
     const tryEnable = () => {
-      if (inView && pageLoaded) {
-        setVideosNearViewport(true);
-      }
+      if (inView && pageLoaded) setVideosNearViewport(true);
     };
-
     const onLoad = () => {
       pageLoaded = true;
       tryEnable();
     };
-    if (!pageLoaded) {
-      window.addEventListener("load", onLoad, { once: true });
-    }
+    if (!pageLoaded) window.addEventListener("load", onLoad, { once: true });
 
     if (!("IntersectionObserver" in window)) {
       inView = true;
@@ -99,54 +103,9 @@ export default function HomeSections() {
     };
   }, []);
 
-  // Scrollbar width + lineUp with header logo & last nav link
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-
-    const sbw = () => {
-      document.documentElement.style.setProperty(
-        "--gmh-sbw",
-        `${window.innerWidth - document.documentElement.clientWidth}px`
-      );
-    };
-
-    const lineUp = () => {
-      root.classList.remove("is-lined");
-      root.style.removeProperty("--L");
-      root.style.removeProperty("--W");
-      const hd = document.querySelector("header");
-      if (!hd) return;
-      const logo = hd.querySelector(".gmh-header__logo img");
-      if (!logo) return;
-      const L = logo.getBoundingClientRect().left;
-      let R = 0;
-      hd.querySelectorAll("nav a").forEach((a) => {
-        const r = a.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0 && r.right > R) R = r.right;
-      });
-      if (!R || R - L < window.innerWidth * 0.4) {
-        const t = hd.querySelector(".gmh-nav__burger");
-        const tr = t?.getBoundingClientRect();
-        R = tr && tr.width > 0 ? tr.right : window.innerWidth - L;
-      }
-      const p = root.getBoundingClientRect();
-      if (L < 0 || R <= L + 200) return;
-      root.style.setProperty("--L", `${L - p.left}px`);
-      root.style.setProperty("--W", `${R - L}px`);
-      root.classList.add("is-lined");
-    };
-
-    sbw();
-    lineUp();
-    let timer: ReturnType<typeof setTimeout>;
-    const onResize = () => {
-      sbw();
-      clearTimeout(timer);
-      timer = setTimeout(lineUp, 150);
-    };
-    window.addEventListener("resize", onResize);
-    window.addEventListener("load", lineUp);
 
     const rvEls = root.querySelectorAll("[data-rv]");
     let io: IntersectionObserver | null = null;
@@ -167,15 +126,9 @@ export default function HomeSections() {
       rvEls.forEach((el) => el.classList.add("is-in"));
     }
 
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("load", lineUp);
-      io?.disconnect();
-    };
+    return () => io?.disconnect();
   }, [selectedVideos]);
 
-  // Video play on visibility + fullscreen exit handler
   useEffect(() => {
     if (!videosNearViewport || !selectedVideos) return;
     const videos = videoRefs.current.filter(Boolean) as HTMLVideoElement[];
@@ -234,8 +187,6 @@ export default function HomeSections() {
     try {
       if (v.requestFullscreen) {
         v.requestFullscreen().catch(() => {});
-      } else if ((v as HTMLVideoElement & { webkitRequestFullscreen?: () => void }).webkitRequestFullscreen) {
-        (v as HTMLVideoElement & { webkitRequestFullscreen: () => void }).webkitRequestFullscreen();
       } else if ((v as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen) {
         (v as HTMLVideoElement & { webkitEnterFullscreen: () => void }).webkitEnterFullscreen();
       }
@@ -246,11 +197,32 @@ export default function HomeSections() {
 
   return (
     <div ref={rootRef} className="gmh-hm">
+      {/* SPECTRUM MARQUEE */}
+      <div className="gmh-marquee" aria-hidden="true">
+        <div className="gmh-marquee__track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span key={idx} className="gmh-marquee__item">
+              <span className="gmh-marquee__dot" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* 1. OUR WORK */}
       <section className="gmh-hm__sec" aria-labelledby="gmh-hm-work">
         <div className="gmh-hm__wrap">
-          <div className="gmh-hm__head is-c" data-rv>
-            <h2 id="gmh-hm-work">Our Work</h2>
+          <div className="gmh-hm__head" data-rv>
+            <div className="gmh-hm__head-left">
+              <span className="gmh-eyebrow">
+                <i className="gmh-eyebrow__dot" aria-hidden="true" />
+                01 · Film &amp; Reels
+              </span>
+              <h2 id="gmh-hm-work">Our Work</h2>
+            </div>
+            <Link className="gmh-pill-btn" href="/video-production">
+              Explore <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
           <div ref={videoGridRef} className="gmh-hm__vg">
@@ -261,7 +233,7 @@ export default function HomeSections() {
               return (
                 <div
                   key={`${idx}-${item.u}`}
-                  className="gmh-hm__vi gmh-hm__slot"
+                  className="gmh-hm__vi"
                   data-rv
                   style={{ ["--c" as string]: color }}
                 >
@@ -310,21 +282,25 @@ export default function HomeSections() {
               );
             })}
           </div>
-
-          <div className="gmh-hm__cta" data-rv>
-            <Link className="gmh-hm__btn" href="/video-production">
-              Explore <span aria-hidden="true">→</span>
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* 2. BRANDING WORK */}
       <section className="gmh-hm__sec" aria-labelledby="gmh-hm-brand">
         <div className="gmh-hm__wrap">
-          <h2 id="gmh-hm-brand" className="gmh-hm__sr">
-            Branding work
-          </h2>
+          <div className="gmh-hm__head" data-rv>
+            <div className="gmh-hm__head-left">
+              <span className="gmh-eyebrow">
+                <i className="gmh-eyebrow__dot" aria-hidden="true" />
+                02 · Identity &amp; Campaigns
+              </span>
+              <h2 id="gmh-hm-brand">Branding Work</h2>
+            </div>
+            <Link className="gmh-pill-btn" href="/branding">
+              Explore <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
           <div className="gmh-hm__bg">
             <Link className="gmh-hm__bc" href="/the-red-balloons-mystery-campaign" data-rv>
               <div className="gmh-hm__bimg">
@@ -336,6 +312,7 @@ export default function HomeSections() {
                   loading="lazy"
                   decoding="async"
                 />
+                <span className="gmh-hm__bnum">01 · Campaign</span>
               </div>
               <div className="gmh-hm__bt">
                 <b>The Red Balloon Mystery Campaign</b>
@@ -353,6 +330,7 @@ export default function HomeSections() {
                   loading="lazy"
                   decoding="async"
                 />
+                <span className="gmh-hm__bnum">02 · Branding &amp; Packaging</span>
               </div>
               <div className="gmh-hm__bt">
                 <b>Dear Body</b>
@@ -360,34 +338,40 @@ export default function HomeSections() {
               </div>
             </Link>
           </div>
-
-          <div className="gmh-hm__cta" data-rv>
-            <Link className="gmh-hm__btn" href="/branding">
-              Explore <span aria-hidden="true">→</span>
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* 3. INTRO / START A PROJECT */}
       <section className="gmh-hm__sec">
-        <div className="gmh-hm__wrap gmh-hm__intro" data-rv>
-          <p>
-            Ahmedabad&apos;s creative and growth studio — branding, video production, campaigns and digital marketing that make brands move.
-          </p>
-          <Link className="gmh-hm__btn" href="/contact">
-            Start a project <span aria-hidden="true">→</span>
-          </Link>
+        <div className="gmh-hm__wrap">
+          <div className="gmh-hm__intro-card" data-rv>
+            <p>
+              Ahmedabad&apos;s creative and growth studio — branding, video production, campaigns and digital marketing that make brands move.
+            </p>
+            <Link className="gmh-pill-btn" href="/contact">
+              Start a project <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* 4. BUSINESSES WE'VE WORKED WITH */}
       <section className="gmh-hm__sec" aria-labelledby="gmh-hm-logos">
         <div className="gmh-hm__wrap">
-          <div className="gmh-hm__head is-c" data-rv>
-            <h2 id="gmh-hm-logos">Businesses we&apos;ve worked with</h2>
+          <div className="gmh-hm__head" data-rv>
+            <div className="gmh-hm__head-left">
+              <span className="gmh-eyebrow">
+                <i className="gmh-eyebrow__dot" aria-hidden="true" />
+                03 · Partners In Growth
+              </span>
+              <h2 id="gmh-hm-logos">Businesses we&apos;ve worked with</h2>
+            </div>
+            <Link className="gmh-pill-btn" href="/clients">
+              All Clients <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <div className="gmh-hm__logos" data-rv>
+
+          <div className="gmh-hm__logos-frame" data-rv>
             <img
               src="/images/client-logos-grid.jpg"
               alt="Businesses Gradient Media House has worked with — True Value, D&C Developers, Tender 247, Khushburat, HBK, Storython, Uniloy, Vedant and more"

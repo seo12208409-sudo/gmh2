@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const GMH_SERVICES = [
@@ -16,6 +17,14 @@ const GMH_SERVICES = [
   { color: "#ae4e9d", service: "Video Production", url: "/video-production" },
   { color: "#f9d84b", service: "SEO", url: "/about-us#our-services" },
   { color: "#f2673d", service: "Website", url: "/about-us#our-services" },
+];
+
+const QUICK_PILLS = [
+  { label: "Branding", color: "#f48344", href: "/branding" },
+  { label: "Campaigns", color: "#e31e26", href: "/branding?gm_service[]=campaign" },
+  { label: "Video Films", color: "#ae4e9d", href: "/video-production" },
+  { label: "Packaging", color: "#f9d84b", href: "/branding?gm_service[]=packaging" },
+  { label: "UI/UX & Web", color: "#6e2576", href: "/branding?gm_service[]=ui-ux" },
 ];
 
 export default function GradientWorldHero() {
@@ -38,7 +47,6 @@ export default function GradientWorldHero() {
 
     const fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-    // Create orbiting service blobs dynamically like original script
     const createdSpans: HTMLSpanElement[] = [];
     const T = GMH_SERVICES.map((s, i) => {
       const t = document.createElement("span");
@@ -62,12 +70,12 @@ export default function GradientWorldHero() {
       T.forEach((t, j) => t.classList.toggle("on", j === i));
       if (i < 0) {
         lb!.classList.remove("on");
-        stage!.style.setProperty("--a", "#f48344");
+        root!.style.setProperty("--a", "#f48344");
         return;
       }
       const s = GMH_SERVICES[i];
       vEl!.textContent = s.service;
-      stage!.style.setProperty("--a", s.color);
+      root!.style.setProperty("--a", s.color);
       lb!.classList.add("on");
     }
 
@@ -110,7 +118,7 @@ export default function GradientWorldHero() {
       first = true,
       raf = 0;
 
-    let cleanups: (() => void)[] = [];
+    const cleanups: (() => void)[] = [];
 
     if (fine) {
       const onPointerMove = (e: PointerEvent) => {
@@ -284,32 +292,63 @@ export default function GradientWorldHero() {
       <h1 className="gmh-hw__h1">
         Gradient Media House — Branding, Logo, Packaging, Social Media, UI/UX, Website, Video Production and SEO Agency in Ahmedabad
       </h1>
-      <div ref={stageRef} className="gmh-hw__stage">
-        <div className="gmh-hw__glow" aria-hidden="true" />
-        <div className="gmh-hw__rim" aria-hidden="true">
-          <i />
-        </div>
-        <div className="gmh-hw__rim gmh-hw__rim--fine" aria-hidden="true">
-          <i />
-        </div>
-        <div
-          ref={orbRef}
-          className="gmh-hw__orb"
-          role="img"
-          aria-label="Gradient World: Branding, Campaign, Event Design, Logo, Packaging, Presentation, Publication, Social Media Growth, UI/UX, Video Production, SEO, Website"
-        >
-          <div ref={blurRef} className="gmh-hw__blur">
-            <div className="gmh-hw__base" />
+
+      <div className="gmh-hw__top">
+        <span className="gmh-hw__badge">
+          <i aria-hidden="true" />
+          Creative &amp; Growth Studio · Ahmedabad
+        </span>
+        <span className="gmh-hw__coords">Hover Orb To Explore 12 Disciplines</span>
+      </div>
+
+      <div className="gmh-hw__center">
+        <div ref={stageRef} className="gmh-hw__stage">
+          <div className="gmh-hw__glow" aria-hidden="true" />
+          <div className="gmh-hw__rim" aria-hidden="true">
+            <i />
           </div>
-          <div className="gmh-hw__grain" />
-          <div className="gmh-hw__shade" />
-          <div className="gmh-hw__touch" aria-hidden="true" />
+          <div className="gmh-hw__rim gmh-hw__rim--fine" aria-hidden="true">
+            <i />
+          </div>
+          <div
+            ref={orbRef}
+            className="gmh-hw__orb"
+            role="img"
+            aria-label="Gradient World: Branding, Campaign, Event Design, Logo, Packaging, Presentation, Publication, Social Media Growth, UI/UX, Video Production, SEO, Website"
+          >
+            <div ref={blurRef} className="gmh-hw__blur">
+              <div className="gmh-hw__base" />
+            </div>
+            <div className="gmh-hw__grain" />
+            <div className="gmh-hw__shade" />
+            <div className="gmh-hw__touch" aria-hidden="true" />
+          </div>
+          <div className="gmh-hw__hint" aria-hidden="true">
+            Touch &amp; move
+          </div>
+          <div ref={lbRef} className="gmh-hw__lb" aria-live="polite">
+            <span ref={vRef} className="gmh-hw__v" />
+          </div>
         </div>
-        <div className="gmh-hw__hint" aria-hidden="true">
-          Touch &amp; move
+      </div>
+
+      <div className="gmh-hw__bottom">
+        <div className="gmh-hw__statement">
+          Every Brand Has A <span className="gmh-gradient-text">Spectrum</span> Of Its Own.
         </div>
-        <div ref={lbRef} className="gmh-hw__lb" aria-live="polite">
-          <span ref={vRef} className="gmh-hw__v" />
+
+        <div className="gmh-hw__spectrum-chips">
+          {QUICK_PILLS.map((pill) => (
+            <Link
+              key={pill.label}
+              href={pill.href}
+              className="gmh-hw__chip"
+              style={{ ["--c" as string]: pill.color }}
+            >
+              <i aria-hidden="true" />
+              {pill.label}
+            </Link>
+          ))}
         </div>
       </div>
     </section>

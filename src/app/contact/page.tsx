@@ -17,11 +17,15 @@ export default function ContactPage() {
       <section className="gmh-contact">
         <div className="gmh-contact__top">
           <div className="gmh-contact__left">
-            <h2 className="gmh-contact__title">We Love Challenges!</h2>
+            <span className="gmh-eyebrow">
+              <i className="gmh-eyebrow__dot" aria-hidden="true" />
+              Start A Conversation
+            </span>
+            <h1 className="gmh-contact__title">
+              We Love <span className="gmh-gradient-text">Challenges!</span>
+            </h1>
             <p className="gmh-contact__subtitle">
-              Got a brand challenge? An idea? Or just curious?
-              <br />
-              We’re all ears and ready to help.
+              Got a brand challenge? An idea? Or just curious? We’re all ears and ready to help.
             </p>
 
             <form className="gmh-contact__form" onSubmit={handleSubmit}>
@@ -69,7 +73,7 @@ export default function ContactPage() {
                 />
               </div>
               <div className="gmh-contact__field">
-                <button type="submit" className="gmh-contact__submit">
+                <button type="submit" className="gmh-pill-btn gmh-contact__submit">
                   Send Request <span aria-hidden="true">→</span>
                 </button>
               </div>
@@ -82,6 +86,10 @@ export default function ContactPage() {
           </div>
 
           <div className="gmh-contact__right">
+            <span className="gmh-eyebrow">
+              <i className="gmh-eyebrow__dot" aria-hidden="true" />
+              Studio Desk
+            </span>
             <h2 className="gmh-contact__title">Contact Our Creative Team</h2>
             <ul className="gmh-contact__info-list">
               <li>
@@ -141,35 +149,35 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
+        </div>
 
-          <div className="gmh-contact__map-wrap">
-            <iframe
-              loading="lazy"
-              className="gmh-contact__map"
-              src="https://maps.google.com/maps?q=Gradient%20media%20house&t=m&z=12&output=embed&iwloc=near"
-              title="Gradient media house"
-              aria-label="Gradient media house"
-            />
-          </div>
+        <div className="gmh-contact__map-wrap">
+          <iframe
+            loading="lazy"
+            className="gmh-contact__map"
+            src="https://maps.google.com/maps?q=Gradient%20media%20house&t=m&z=12&output=embed&iwloc=near"
+            title="Gradient media house"
+            aria-label="Gradient media house"
+          />
         </div>
       </section>
 
       <div className="gmh-contact__join-outer">
         <div className="gmh-contact__join">
           <div className="gmh-contact__join-left">
-            <h2>Join US</h2>
+            <h2>Join Us</h2>
           </div>
           <div className="gmh-contact__join-right">
             <p>
               Our team is a wonderful mosaic of insightful leaders, imaginative creators, and meticulous planners, all spiced up with a few wonderfully eccentric minds. Each member brings their own unique talents and perspectives, helping us turn imaginative ideas into stunning achievements. Join us as we take everyday concepts and turn them into something truly spectacular.
             </p>
             <a
-              className="gmh-contact__apply"
+              className="gmh-pill-btn"
               href="https://forms.gle/HGDCjjrt3JBfHAS66"
               target="_blank"
               rel="nofollow noopener noreferrer"
             >
-              Apply Now
+              Apply Now <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>

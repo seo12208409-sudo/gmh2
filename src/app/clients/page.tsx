@@ -52,7 +52,15 @@ const GALLERY_LOGOS = [
 export default function ClientsPage() {
   return (
     <section className="gmh-clients">
-      <h2 className="gmh-clients__title">BRANDS THAT TRUST US</h2>
+      <div className="gmh-clients__head">
+        <span className="gmh-eyebrow">
+          <i className="gmh-eyebrow__dot" aria-hidden="true" />
+          Partners In Growth
+        </span>
+        <h1 className="gmh-clients__title">
+          Brands That <span className="gmh-gradient-text">Trust Us</span>
+        </h1>
+      </div>
 
       <div className="client-logos-section">
         <div className="client-logos">

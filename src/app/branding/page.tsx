@@ -84,8 +84,29 @@ function BrandingContent() {
 
   return (
     <div className="gm-branding-page">
+      <div className="gm-branding-header">
+        <div>
+          <span className="gmh-eyebrow">
+            <i className="gmh-eyebrow__dot" aria-hidden="true" />
+            Portfolio Archive
+          </span>
+          <h1 className="gm-branding-header__title">
+            Branding &amp; <span className="gmh-gradient-text">Design</span>
+          </h1>
+        </div>
+        <span className="gm-branding-header__meta">
+          {filtered.length} {filtered.length === 1 ? "Project" : "Projects"}
+        </span>
+      </div>
+
       <div className="gm-portfolio-filter">
         <div className="gm-filter-button-wrap">
+          <span className="gm-branding-header__meta">
+            {selectedIndustries.length + selectedServices.length > 0
+              ? `${selectedIndustries.length + selectedServices.length} filters active`
+              : "All disciplines"}
+          </span>
+
           <button
             type="button"
             className={`gm-filter-toggle${panelOpen ? " active" : ""}`}
@@ -155,9 +176,12 @@ function BrandingContent() {
                   fetchPriority={idx < 2 ? "high" : "auto"}
                 />
               </Link>
-              <h2 className="gm-branding-card__title">
-                <Link href={`/${project.slug}`}>{project.title}</Link>
-              </h2>
+              <Link href={`/${project.slug}`} className="gm-branding-card__foot">
+                <h2 className="gm-branding-card__title">{project.title}</h2>
+                <i className="gm-branding-card__arrow" aria-hidden="true">
+                  →
+                </i>
+              </Link>
             </article>
           ))
         )}

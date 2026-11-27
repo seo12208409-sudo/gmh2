@@ -5,9 +5,9 @@
   --soft: #cfcfcf;
   width: calc(100vw - var(--gmh-sbw, 0px));
   margin-left: calc(50% - (100vw - var(--gmh-sbw, 0px)) / 2);
-  background: #000;
+  background: var(--gmh-bg);
   color: #fff;
-  font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.7;
   overflow: hidden;
@@ -30,11 +30,12 @@
 }
 
 .gmh-ab h2 {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: #fff;
-  font-size: clamp(28px, 3.2vw, 42px);
-  line-height: 1.1;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   margin: 0;
 }

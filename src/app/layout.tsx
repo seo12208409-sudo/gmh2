@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Montserrat, Syne } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,8 +12,15 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-syne",
+});
+
 export const metadata: Metadata = {
-  title: "Home - Gradient media house",
+  title: "Gradient Media House — Creative & Growth Studio",
   description:
     "Ahmedabad's creative and growth studio — branding, video production, campaigns and digital marketing that make brands move.",
 };
@@ -24,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={montserrat.variable}>
+    <html lang="en" className={`${montserrat.variable} ${syne.variable}`}>
       <head>
         <link rel="dns-prefetch" href="https://gradientmediahouse.in" />
         <link rel="preconnect" href="https://gradientmediahouse.in" crossOrigin="anonymous" />

@@ -13,7 +13,13 @@ export default function Footer() {
     <footer className="gmh-footer">
       <div className="gmh-footer__top">
         <div className="gmh-footer__top-inner">
-          <div className="gmh-footer__spacer" aria-hidden="true" />
+          <div className="gmh-footer__brand">
+            <img src="/images/logo-white.png" alt="Gradient Media House" loading="lazy" />
+            <p className="gmh-footer__tagline">
+              Ahmedabad&apos;s creative and growth studio crafting identity systems, campaigns, and films with a spectrum of bold ideas.
+            </p>
+          </div>
+
           <div className="gmh-footer__right">
             <h2 className="gmh-footer__heading">Reach Out Us</h2>
 

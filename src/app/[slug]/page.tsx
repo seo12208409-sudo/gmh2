@@ -24,37 +24,39 @@ export default async function ProjectDetailPage({
   }
 
   return (
-    <div style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 20px 100px" }}>
-      <div style={{ marginBottom: 24 }}>
-        <Link
-          href="/branding"
-          style={{
-            color: "#adadad",
-            fontSize: 12,
-            textTransform: "uppercase",
-            letterSpacing: "0.14em",
-          }}
-        >
+    <div style={{ maxWidth: 1220, margin: "0 auto", padding: "48px 24px 100px" }}>
+      <div style={{ marginBottom: 32 }}>
+        <Link href="/branding" className="gmh-pill-btn" style={{ padding: "10px 18px", fontSize: 11 }}>
           ← Back to Branding
         </Link>
-        <h1
-          style={{
-            marginTop: 14,
-            fontSize: "clamp(24px, 3vw, 40px)",
-            textTransform: "uppercase",
-          }}
-        >
-          {project.title}
-        </h1>
-        <p style={{ color: "#a9a9a9", fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 8 }}>
-          {project.categories.join(" · ")}
-        </p>
+        <div style={{ marginTop: 22 }}>
+          <span className="gmh-eyebrow">
+            <i className="gmh-eyebrow__dot" aria-hidden="true" />
+            {project.categories.join(" · ")}
+          </span>
+          <h1
+            style={{
+              marginTop: 10,
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(26px, 3.6vw, 46px)",
+              textTransform: "uppercase",
+            }}
+          >
+            {project.title}
+          </h1>
+        </div>
       </div>
 
       <img
         src={project.img}
         alt={project.title}
-        style={{ width: "100%", height: "auto", display: "block", borderRadius: 8 }}
+        style={{
+          width: "100%",
+          height: "auto",
+          display: "block",
+          borderRadius: 18,
+          border: "1px solid rgba(255,255,255,0.1)",
+        }}
       />
     </div>
   );
