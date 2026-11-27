@@ -1,0 +1,108 @@
+.gmh-clients {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 20px 100px;
+}
+
+.gmh-clients__title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: clamp(24px, 3vw, 40px);
+  color: #ffffff;
+  text-align: center;
+  margin: 0 0 40px;
+}
+
+.client-logos-section {
+  width: 100%;
+  padding: 30px 0;
+}
+
+.client-logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+.client-logos .logo-item {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.client-logos .logo-item img {
+  display: block;
+  width: 240px;
+  height: 120px;
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.client-logos .logo-item.is-large img {
+  width: 380px;
+  height: 155px;
+  max-height: 155px;
+  transform: scale(1.5);
+}
+
+.gmh-clients__gallery {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+  align-items: center;
+}
+
+.gmh-clients__gallery-item {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gmh-clients__gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .gmh-clients__gallery {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .client-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+  .client-logos .logo-item {
+    height: 125px;
+    padding: 8px;
+  }
+  .client-logos .logo-item img {
+    width: 160px;
+    height: 80px;
+    max-height: 80px;
+  }
+  .client-logos .logo-item.is-large img {
+    width: 220px;
+    height: 105px;
+    max-height: 105px;
+    transform: scale(1.35);
+  }
+  .gmh-clients__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+  }
+}

@@ -1,0 +1,280 @@
+.gmh-contact {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 10px;
+}
+
+.gmh-contact__top {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gmh-contact__left {
+  width: 50%;
+  padding: 10px 40px 10px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gmh-contact__right {
+  width: 50%;
+  padding: 10px 10px 10px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.gmh-contact__title {
+  font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 1.2em;
+  color: #ffffff;
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.gmh-contact__subtitle {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 24px;
+}
+
+.gmh-contact__form {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10px;
+}
+
+.gmh-contact__field {
+  padding: 0 10px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.gmh-contact__field--half {
+  width: 50%;
+}
+
+.gmh-contact__input,
+.gmh-contact__textarea {
+  width: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  padding: 12px 14px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.gmh-contact__input::placeholder,
+.gmh-contact__textarea::placeholder {
+  color: #adadad;
+}
+
+.gmh-contact__submit {
+  width: 100%;
+  background-color: #ffffff;
+  color: #000000;
+  border: 0;
+  padding: 14px 24px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.25s ease;
+}
+
+.gmh-contact__submit:hover {
+  background-color: #adadad;
+}
+
+.gmh-contact__status {
+  padding: 0 10px;
+  margin-top: 12px;
+  color: #f9d84b;
+  font-size: 13px;
+}
+
+.gmh-contact__info-list {
+  list-style: none;
+  margin: 20px 0 25px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gmh-contact__info-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.gmh-contact__info-list a:hover {
+  color: #adadad;
+}
+
+.gmh-contact__info-list svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.gmh-contact__socials {
+  display: flex;
+  gap: 20px;
+}
+
+.gmh-contact__socials a {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.gmh-contact__socials a:hover {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.gmh-contact__socials svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.gmh-contact__map-wrap {
+  width: 100%;
+  padding: 100px 10px 10px;
+}
+
+.gmh-contact__map {
+  width: 100%;
+  height: 500px;
+  border: 0;
+  border-bottom: 2px solid #ffffff;
+  display: block;
+}
+
+.gmh-contact__join-outer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 10px 100px;
+}
+
+.gmh-contact__join {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.gmh-contact__join-left {
+  width: 30%;
+}
+
+.gmh-contact__join-left h2 {
+  font-family: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 36px;
+  color: #000000;
+}
+
+.gmh-contact__join-right {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.gmh-contact__join-right p {
+  margin: 0;
+  color: #222222;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.gmh-contact__apply {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 12px 24px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 19px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.gmh-contact__apply:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .gmh-contact {
+    padding: 30px 10px;
+  }
+  .gmh-contact__left,
+  .gmh-contact__right,
+  .gmh-contact__field--half,
+  .gmh-contact__join-left,
+  .gmh-contact__join-right {
+    width: 100%;
+    padding: 10px;
+  }
+  .gmh-contact__left {
+    align-items: center;
+    text-align: center;
+  }
+  .gmh-contact__right {
+    padding-top: 60px;
+    align-items: center;
+    text-align: center;
+  }
+  .gmh-contact__title {
+    font-size: 20px;
+  }
+  .gmh-contact__map-wrap {
+    padding: 40px 0 10px;
+  }
+  .gmh-contact__map {
+    height: 250px;
+  }
+  .gmh-contact__join {
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  .gmh-contact__join-left h2 {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,362 @@
+.gm-branding-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid #222222;
+  padding: 60px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.gm-portfolio-filter {
+  --gm-hot: linear-gradient(135deg, #f9d84b, #f48344 25%, #e31e26 50%, #ae4e9d 75%, #6e2576);
+  --gm-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.1) 35%, rgba(255, 255, 255, 0.03) 60%, rgba(244, 131, 68, 0.45));
+  width: 100%;
+  position: relative;
+  font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+.gm-portfolio-filter * {
+  box-sizing: border-box;
+}
+
+.gm-portfolio-filter .gm-filter-toggle::before,
+.gm-portfolio-filter .gm-filter-panel::before,
+.gm-portfolio-filter .gm-filter-option span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  background: var(--gm-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.gm-filter-button-wrap {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.gm-filter-toggle {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  border: 0;
+  outline: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s, background 0.3s;
+}
+
+.gm-filter-toggle:hover,
+.gm-filter-toggle.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 6px rgba(0, 0, 0, 0.3), 0 16px 30px -10px rgba(0, 0, 0, 0.85), 0 0 28px -6px rgba(242, 103, 61, 0.45);
+}
+
+.gm-filter-toggle:hover {
+  transform: translateY(-2px);
+}
+
+.gm-filter-toggle:hover::before,
+.gm-filter-toggle.active::before {
+  background: var(--gm-hot);
+}
+
+.gm-filter-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.16) 48%, transparent 66%);
+  background-size: 250% 100%;
+  animation: gmFilterShine 4.5s ease-in-out infinite;
+}
+
+@keyframes gmFilterShine {
+  0% {
+    background-position: 150% 0;
+  }
+  60%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+.gm-filter-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.gm-filter-text {
+  min-width: 3.2em;
+  text-align: left;
+}
+
+.gm-filter-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  width: 16px;
+  height: 16px;
+}
+
+.gm-filter-icon span {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.35s, opacity 0.25s;
+}
+
+.gm-filter-icon span:nth-child(2) {
+  width: 11px;
+}
+
+.gm-filter-icon span:nth-child(3) {
+  width: 7px;
+}
+
+.gm-filter-toggle.active .gm-filter-icon span:first-child {
+  width: 16px;
+  transform: translateY(6px) rotate(45deg);
+}
+
+.gm-filter-toggle.active .gm-filter-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.gm-filter-toggle.active .gm-filter-icon span:nth-child(3) {
+  width: 16px;
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.gm-filter-panel {
+  display: none;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-top: 18px;
+  padding: 26px 28px 6px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.02)),
+    radial-gradient(60% 90% at 100% 0%, rgba(174, 78, 157, 0.22), transparent 60%),
+    radial-gradient(55% 80% at 0% 100%, rgba(242, 103, 61, 0.16), transparent 60%),
+    rgba(16, 13, 18, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.45), 0 30px 70px -24px rgba(0, 0, 0, 0.9);
+}
+
+.gm-filter-panel.active {
+  display: block;
+  animation: gmFilterOpen 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes gmFilterOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gm-filter-group {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 22px;
+}
+
+.gm-filter-group + .gm-filter-group {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gm-filter-heading {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.gm-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gm-filter-option {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.gm-filter-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+.gm-filter-option span {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 17px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 14px -8px rgba(0, 0, 0, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s, box-shadow 0.3s;
+}
+
+.gm-filter-option span::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.18));
+}
+
+.gm-filter-option:hover span {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+  transform: translateY(-2px);
+}
+
+.gm-filter-option input:checked + span {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02)),
+    linear-gradient(135deg, rgba(249, 216, 75, 0.38), rgba(242, 103, 61, 0.38) 35%, rgba(227, 30, 38, 0.34) 60%, rgba(174, 78, 157, 0.42));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 22px -8px rgba(227, 30, 38, 0.55);
+}
+
+.gm-filter-option input:checked + span::before {
+  background: var(--gm-hot);
+}
+
+/* PORTFOLIO GRID */
+.gm-branding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 30px;
+  row-gap: 35px;
+}
+
+.gm-branding-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.gm-branding-card__thumb {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #111;
+}
+
+.gm-branding-card__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gm-branding-card:hover .gm-branding-card__thumb img {
+  transform: scale(1.03);
+}
+
+.gm-branding-card__title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: capitalize;
+  line-height: 1.2em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.gm-branding-card__title a {
+  color: inherit;
+  transition: color 0.25s ease;
+}
+
+.gm-branding-card__title a:hover {
+  color: #adadad;
+}
+
+.gm-branding-empty {
+  grid-column: 1 / -1;
+  color: #8a8a8a;
+  text-align: center;
+  padding: 60px 0;
+}
+
+@media (max-width: 767px) {
+  .gm-branding-page {
+    padding: 36px 20px 70px;
+    gap: 36px;
+  }
+  .gm-filter-toggle {
+    height: 40px;
+    padding: 0 16px;
+  }
+  .gm-filter-panel {
+    padding: 20px 18px 4px;
+    border-radius: 18px;
+    margin-top: 14px;
+  }
+  .gm-filter-options {
+    gap: 8px;
+  }
+  .gm-filter-option span {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+  .gm-branding-grid {
+    grid-template-columns: 1fr;
+  }
+  .gm-branding-card__title {
+    font-size: 20px;
+  }
+}
